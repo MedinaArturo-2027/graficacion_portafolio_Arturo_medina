@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVI 3D - Centro de Datos y Ciberseguridad | ITSFCP</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Import Map oficial de Three.js (v0.160.0) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Pantalla de carga inicial -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <h2>Cargando Centro de Datos y Ciberseguridad 3D...</h2>
+    <p>Ingeniería en Sistemas Computacionales — ITSFCP</p>
+  </div>
+
+  <!-- Interfaz HUD Superior -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="badge">EVI 3D</span>
+      <div>
+        <h1>Centro de Datos y Ciberseguridad</h1>
+        <small>Instituto Tecnológico Superior de Felipe Carrillo Puerto</small>
+      </div>
+    </div>
+    <div class="mode-indicator" id="modeStatus">Modo: Exploración Libre</div>
+  </header>
+
+  <!-- Barra de Recorrido Guiado (3 Estaciones + Tótem) -->
+  <nav class="tour-bar" aria-label="Recorrido guiado por estaciones">
+    <button class="tour-btn active" data-station="0">0. Ficha Institucional</button>
+    <button class="tour-btn" data-station="1">1. Infraestructura de Red</button>
+    <button class="tour-btn" data-station="2">2. Servidores y Nube</button>
+    <button class="tour-btn" data-station="3">3. Ciberseguridad y Protección</button>
+    <button class="tour-btn free-btn" id="btnFreeExplore">Exploración Libre (WASD)</button>
+  </nav>
+
+  <!-- Guía rápida de controles -->
+  <aside class="controls-help">
+    <strong>Controles:</strong><br />
+    • <b>W A S D / Flechas:</b> Caminar<br />
+    • <b>Clic + Arrastrar:</b> Girar cámara<br />
+    • <b>Clic en equipos/pantallas:</b> Ver info<br />
+    • <b>Teclas 0–3:</b> Cámara guiada
+  </aside>
+
+  <!-- Modal / Tarjeta Informativa Interactiva -->
+  <section id="infoCard" class="info-card hidden" role="dialog" aria-labelledby="cardTitle">
+    <button id="closeCard" class="close-btn" title="Cerrar">&times;</button>
+    <span id="cardTag" class="card-tag">Estación</span>
+    <h2 id="cardTitle">Título del Módulo</h2>
+    <p id="cardDescription">Descripción detallada del elemento interactivo.</p>
+    <ul id="cardSpecs" class="card-specs"></ul>
+  </section>
+
+  <!-- Lienzo WebGL -->
+  <canvas id="webglCanvas"></canvas>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
